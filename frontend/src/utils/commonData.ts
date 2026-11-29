@@ -26,7 +26,7 @@ export const logoData: LogoDataItem[] = [
     icon: 'IconLogo',
   },
   {
-    routeName: 'recipes',
+    routeName: ['recipes', 'recipe', 'recipe-create', 'recipe-update'],
     text: 'Кухня',
     variant: 'primary',
     icon: 'IconChefhat',

@@ -33,6 +33,8 @@ watchEffect(() => {
   
   const routeNameStr = typeof routeName === 'string' ? routeName : routeName.toString()
   const currentLogo = logoData.find((item: LogoDataItem) => {
+    console.log(routeNameStr)
+    
     if (Array.isArray(item.routeName)) {
       return item.routeName.includes(routeNameStr)
     }
