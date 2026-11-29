@@ -21,6 +21,8 @@ function selectPage(page: number) {
 }
 </script>
 
+/* TODO нужно исправить пагинацию, чтобы она показывала только несколько страниц, а не все, как сейчас */
+
 <template>
   <div class="recipes">
     <ul class="list">
