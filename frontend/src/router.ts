@@ -30,3 +30,17 @@ export const routes = [
     component: () => import('@/views/GardenView.vue'),
   },
 ]
+
+const routeTitles: Record<string, string> = {
+  'home': 'Кухня и сад',
+  'recipes': 'Рецепты',
+  'recipe-create': 'Создать рецепт',
+  'recipe-update': 'Редактировать рецепт',
+  'recipe': 'Рецепт',
+  'garden': 'Сад',
+}
+
+export function setDocumentTitle(routeName: string | symbol | null | undefined) {
+  const title = routeName && routeTitles[String(routeName)]
+  document.title = title ? `${title}` : 'Кухня и сад'
+}
