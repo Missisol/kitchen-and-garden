@@ -7,7 +7,10 @@ services:
       dockerfile: Dockerfile.dev
     container_name: backend-dev
     ports:
-      - "5002:5002"
+      # Host port is parameterized so dev and prod stacks can run side by side.
+      # The container port stays 5002 (that is what API_PROXY_TARGET and the
+      # healthcheck talk to inside the compose network).
+      - "${DEV_BACKEND_HOST_PORT:-5002}:5002"
     volumes:
       - ./backend:/app
       - /app/__pycache__
@@ -52,11 +55,13 @@ services:
       - action: rebuild
         path: ./frontend/package-lock.json
     ports:
-      - "5173:5173"
+      - "${DEV_FRONTEND_HOST_PORT:-5173}:5173"
     volumes:
       - ./frontend:/app
       - /app/node_modules
       - ${UPLOAD_FOLDER}:${UPLOAD_FOLDER}
+    env_file:
+      - .env.dev
     environment:
       - VITE_API_BASE_URL=${VITE_API_BASE_URL}
       - VITE_APP_FAVICON_PATH=${VITE_APP_FAVICON_PATH}
