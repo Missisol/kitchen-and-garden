@@ -22,13 +22,19 @@ export const logoData: LogoDataItem[] = [
   {
     routeName: 'home',
     text: 'Кухня и сад',
+    variant: 'primary',
+    icon: 'IconLogo',
   },
   {
-    routeName: 'recipes',
+    routeName: ['recipes', 'recipe', 'recipe-create', 'recipe-update'],
     text: 'Кухня',
+    variant: 'primary',
+    icon: 'IconChefhat',
   },
   {
     routeName: 'garden',
     text: 'Сад',
+    variant: 'secondary',
+    icon: 'IconSprout',
   },
 ]
