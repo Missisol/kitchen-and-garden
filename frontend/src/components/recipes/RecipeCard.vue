@@ -110,6 +110,12 @@ const title = computed(() => {
   font-weight: 600;
   color: var(--color-foreground);
   transition: var(--transition-smooth);
+  min-height: 3.5rem; /* 2 строки: 1.75rem * 2 */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .label {

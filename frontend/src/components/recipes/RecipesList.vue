@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import RecipeCard from './RecipeCard.vue'
 import type { Recipe } from '@/@types/recipe'
 
@@ -14,14 +15,36 @@ const emit = defineEmits<{
   'page-selected': [page: number]
 }>()
 
+const pageNumbers = computed(() => {
+  if (totalPages <= 3) {
+    return Array.from({ length: totalPages }, (_, i) => i + 1)
+  }
+
+  let start = currentPage - 1
+  let end = currentPage + 1
+
+  if (currentPage === 1) {
+    start = 1
+    end = 3
+  } else if (currentPage === totalPages) {
+    start = totalPages - 2
+    end = totalPages
+  }
+  
+  const pages: (number | string)[] = []
+  if (start > 1) pages.push('...')
+  for (let i = start; i <= end; i++) pages.push(i)
+  if (end < totalPages) pages.push('...')
+
+  return pages
+})
+
 function selectPage(page: number) {
   if (page !== currentPage && page >= 1 && page <= totalPages) {
     emit('page-selected', page)
   }
 }
 </script>
-
-/* TODO нужно исправить пагинацию, чтобы она показывала только несколько страниц, а не все, как сейчас */
 
 <template>
   <div class="recipes">
@@ -45,13 +68,21 @@ function selectPage(page: number) {
         :disabled="currentPage === 1"
         @click="selectPage(currentPage - 1)"
       >Назад</button>
-      <button
-        v-for="page in totalPages"
-        :key="page"
-        class="pagination-page-btn"
-        :class="{'active': page === currentPage}"
-        @click="selectPage(page)"
-      >{{ page }}</button>
+      <template
+        v-for="(page, index) in pageNumbers"
+        :key="index"
+      >
+        <span
+          v-if="typeof page === 'string'"
+          class="pagination-ellipsis"
+        >…</span>
+        <button
+          v-else
+          class="pagination-page-btn"
+          :class="{'active': page === currentPage}"
+          @click="selectPage(page)"
+        >{{ page }}</button>
+      </template>
       <button
         class="pagination-btn"
         :disabled="currentPage === totalPages"
@@ -160,5 +191,14 @@ function selectPage(page: number) {
   background: var(--cbtn-hover, var(--color-primary));
   color: var(--text-hover, var(--color-primary-foreground));
   border-color: var(--cbtn-hover, var(--color-primary));
+}
+
+.pagination-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  padding-block: .5rem;
+  padding-inline: .5rem;
+  font-weight: 500;
+  user-select: none;
 }
 </style>
