@@ -19,15 +19,15 @@ import IconSprout from '@/components/icons/IconSprout.vue'
       </CommonHero>
     </RouterLink>
     <RouterLink
-      to="/garden"
+      to="/notes"
       class="router__link"
     >
       <CommonHero>
         <template #icon>
           <IconSprout />
         </template>
-        <template #title>Сад</template>
-        <template #text>Управляйте своим садом</template>
+        <template #title>Заметки</template>
+        <template #text>Управляйте своими заметками</template>
       </CommonHero>
     </RouterLink>
   </div>

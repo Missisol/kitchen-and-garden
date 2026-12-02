@@ -27,20 +27,19 @@ const iconComponent: Record<ThemeValue, Component> = {
 watchEffect(() => {
   const routeName = route.name
   if (!routeName) {
-    logoText.value = 'Кухня&Сад'
+    logoText.value = 'Рецепты&заметки'
     return
   }
   
   const routeNameStr = typeof routeName === 'string' ? routeName : routeName.toString()
   const currentLogo = logoData.find((item: LogoDataItem) => {
-    console.log(routeNameStr)
-    
+   
     if (Array.isArray(item.routeName)) {
       return item.routeName.includes(routeNameStr)
     }
     return item.routeName === routeNameStr
   })
-  logoText.value = currentLogo ? currentLogo.text : 'Кухня&Сад'
+  logoText.value = currentLogo ? currentLogo.text : 'Рецепты&заметки'
   activeColor.value = currentLogo ? currentLogo.variant : 'primary'
   activeLogoIcon.value = currentLogo ? defineAsyncComponent(() => import(`@/components/icons/${currentLogo.icon}.vue`)) : IconLogo
 })

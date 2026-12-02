@@ -1,4 +1,4 @@
-name: kitchen-and-garden-dev
+name: recipes-and-notes-dev
 
 services:
   backend:
@@ -63,7 +63,9 @@ services:
     env_file:
       - .env.dev
     environment:
-      - VITE_API_BASE_URL=${VITE_API_BASE_URL}
+      # VITE_API_BASE_URL comes from .env.dev via env_file above. Do not
+      # interpolate it from the host shell: an exported value would override
+      # the file and the dev server would proxy/emit the wrong API URL.
       - VITE_APP_FAVICON_PATH=${VITE_APP_FAVICON_PATH}
       # Target of the Vite dev-server proxy for /api (see frontend/vite.config.ts)
       - API_PROXY_TARGET=${API_PROXY_TARGET:-http://backend:5002}
