@@ -7,8 +7,8 @@ export const mainMenu: MainMenu[] = [
     path: '/recipes',
   },
   {
-    name: 'Сад',
-    path: '/garden',
+    name: 'Заметки',
+    path: '/notes',
   },
 ]
 
@@ -21,19 +21,19 @@ export const themes: Theme[] = [
 export const logoData: LogoDataItem[] = [
   {
     routeName: 'home',
-    text: 'Кухня и сад',
+    text: 'Рецепты и заметки',
     variant: 'primary',
     icon: 'IconLogo',
   },
   {
     routeName: ['recipes', 'recipe', 'recipe-create', 'recipe-update'],
-    text: 'Кухня',
+    text: 'Рецепты',
     variant: 'primary',
     icon: 'IconChefhat',
   },
   {
-    routeName: 'garden',
-    text: 'Сад',
+    routeName: 'notes',
+    text: 'Заметки',
     variant: 'secondary',
     icon: 'IconSprout',
   },

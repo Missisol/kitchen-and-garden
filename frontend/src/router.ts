@@ -25,22 +25,22 @@ export const routes = [
     component: () => import('@/views/RecipeView.vue'),
   },
   {
-    path: '/garden',
-    name: 'garden',
-    component: () => import('@/views/GardenView.vue'),
+    path: '/notes',
+    name: 'notes',
+    component: () => import('@/views/NotesView.vue'),
   },
 ]
 
 const routeTitles: Record<string, string> = {
-  'home': 'Кухня и сад',
+  'home': 'Рецепты и заметки',
   'recipes': 'Рецепты',
   'recipe-create': 'Создать рецепт',
   'recipe-update': 'Редактировать рецепт',
   'recipe': 'Рецепт',
-  'garden': 'Сад',
+  'notes': 'Заметки',
 }
 
 export function setDocumentTitle(routeName: string | symbol | null | undefined) {
   const title = routeName && routeTitles[String(routeName)]
-  document.title = title ? `${title}` : 'Кухня и сад'
+  document.title = title ? `${title}` : 'Рецепты и заметки'
 }

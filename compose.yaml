@@ -1,4 +1,4 @@
-name: kitchen-and-garden
+name: recipes-and-notes
 
 services:
   backend:
